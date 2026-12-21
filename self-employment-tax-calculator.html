@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Employment Tax Calculator 2026 (1099 &amp; Freelance) | PrimeFinanceCalc</title>
+  <meta name="description" content="Free 2026 self-employment tax calculator for 1099 and freelance income: 15.3% on 92.35% of net profit, Social Security cap, Medicare, half deduction, and quarterly estimates." />
+  <link rel="canonical" href="https://primefinancecalc.com/self-employment-tax-calculator.html" />
+  <meta property="og:title" content="Self-Employment Tax Calculator 2026 (1099 &amp; Freelance) | PrimeFinanceCalc" />
+  <meta property="og:description" content="Free 2026 self-employment tax calculator for 1099 and freelance income: 15.3% on 92.35% of net profit, Social Security cap, Medicare, half deduction, and quarterly estimates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://primefinancecalc.com/self-employment-tax-calculator.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Self-Employment Tax Calculator 2026 (1099 & Freelance)", "url": "https://primefinancecalc.com/self-employment-tax-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free 2026 self-employment tax calculator for 1099 and freelance income: 15.3% on 92.35% of net profit, Social Security cap, Medicare, half deduction, and quarterly estimates."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the self-employment tax rate for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "The rate is 15.3% — 12.4% for Social Security plus 2.9% for Medicare — applied to 92.35% of your net self-employment profit. The Social Security part applies only up to the 2026 wage base of $184,500, and an extra 0.9% Medicare tax can apply above the filing-status threshold."}}, {"@type": "Question", "name": "Do I pay self-employment tax on gross income or net profit?", "acceptedAnswer": {"@type": "Answer", "text": "On net profit: what is left after ordinary and necessary business expenses. If you bill $80,000 and spend $15,000 on deductible business costs, self-employment tax is based on the $65,000 net figure, not the $80,000 you invoiced."}}, {"@type": "Question", "name": "Is half of self-employment tax really deductible?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can deduct one-half of your self-employment tax (excluding any Additional Medicare Tax) when calculating adjusted gross income for federal income tax. You do not need to itemize, but the deduction does not reduce the self-employment tax itself."}}, {"@type": "Question", "name": "How much should I set aside for quarterly estimated taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Start with one quarter of your expected annual self-employment tax, then add federal and state income tax. Many freelancers set aside 25–30% of each payment and refine it once they know their effective rate."}}, {"@type": "Question", "name": "What if I have both W-2 wages and 1099 income?", "acceptedAnswer": {"@type": "Answer", "text": "Your W-2 wages use up part of the Social Security wage base first, so less of your self-employment income is subject to the 12.4% Social Security part. Enter your W-2 wages in the calculator above and it reduces the remaining cap for you."}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPWP84V7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W2YPWP84V7');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="pfc-header"></div>
+  <main>
+
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Self-Employment Tax Calculator</div>
+    <h1>Self-Employment Tax Calculator 2026 (1099 &amp; Freelance)</h1>
+    <p>Estimate your 2026 self-employment tax on 1099 or freelance profit — Social Security, Medicare, the deductible half, and what to set aside each quarter.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="calc-workspace">
+      <div class="panel">
+        <h2>Your Self-Employment Income</h2>
+        <div class="form-group">
+          <label for="se-net">Annual Net Self-Employment Profit ($)</label>
+          <input type="number" id="se-net" value="65000" min="0" step="500" />
+          <input type="range" id="se-net-s" value="65000" min="0" max="300000" step="1000" />
+          <p class="hint">Net profit means what is left after business expenses — not the gross amount on your 1099 forms.</p>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="se-status">Federal Filing Status</label>
+            <select id="se-status">
+              <option value="single" selected>Single</option>
+              <option value="married">Married Filing Jointly</option>
+              <option value="separate">Married Filing Separately</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="se-w2">W-2 Wages This Year, If Any ($)</label>
+            <input type="number" id="se-w2" value="0" min="0" step="1000" />
+            <p class="hint">W-2 wages use up part of the Social Security wage base before your 1099 income.</p>
+          </div>
+        </div>
+        <p class="hint">Uses 2026 figures: 15.3% on 92.35% of net profit, with the Social Security wage base capped at $184,500.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Estimated Self-Employment Tax</h2>
+          <button type="button" class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="result-hero">
+          <div class="label">Total Self-Employment Tax for the Year</div>
+          <div class="big-number" id="se-total">$0</div>
+          <div class="sub" id="se-sub">Effective rate: 0% of net profit</div>
+        </div>
+
+        <div id="se-alert" class="alert-box alert-warning" style="display:none;"></div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="m-label">Income Subject to SE Tax (92.35%)</div>
+            <div class="m-val" id="se-taxable">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Social Security (12.4%, capped)</div>
+            <div class="m-val" id="se-ss">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Medicare (2.9%, no cap)</div>
+            <div class="m-val" id="se-med">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Additional Medicare (0.9%)</div>
+            <div class="m-val" id="se-addl">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Deductible Half (for Income Tax)</div>
+            <div class="m-val" style="color:#059669;" id="se-half">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Set Aside per Quarter (SE Tax Only)</div>
+            <div class="m-val" id="se-quarterly">$0</div>
+          </div>
+        </div>
+        <p class="hint" id="se-monthly"></p>
+      </div>
+    </div>
+
+    <article class="editorial">
+      <h2>How self-employment tax works</h2>
+      <p>As an employee, Social Security and Medicare taxes (FICA) are split with your employer: 7.65% comes out of your paycheck and your employer pays the other 7.65%. Working for yourself, there is no employer to split with, so you pay both halves. That combined bill is the <strong>self-employment (SE) tax: 15.3%</strong> — 12.4% for Social Security plus 2.9% for Medicare — and it is separate from federal income tax, which you owe on top.</p>
+      <p>Two adjustments soften it slightly. SE tax is charged on <strong>92.35% of your net profit</strong>, not 100%, because employees do not pay FICA on the employer's half. And you can deduct <strong>one-half of the SE tax</strong> when calculating federal income tax. Neither reduces the SE tax itself, but together they put the real cost on a typical income closer to 14.1% of net profit than the headline 15.3%.</p>
+
+      <h2>A worked example: $65,000 of net profit</h2>
+      <p>A freelance designer bills $80,000 in 2026 and spends $15,000 on deductible business costs. Net profit is $65,000 — that, not the $80,000, is the starting point:</p>
+      <div class="table-wrap"><table>
+        <tr><th>Step</th><th>Calculation</th><th>Amount</th></tr>
+        <tr><td>Net self-employment profit</td><td>$80,000 billed &minus; $15,000 expenses</td><td>$65,000</td></tr>
+        <tr><td>Income subject to SE tax</td><td>$65,000 &times; 92.35%</td><td>$60,028</td></tr>
+        <tr><td>Social Security (12.4%)</td><td>$60,028 &times; 12.4%</td><td>$7,443</td></tr>
+        <tr><td>Medicare (2.9%)</td><td>$60,028 &times; 2.9%</td><td>$1,741</td></tr>
+        <tr><td><strong>Total SE tax</strong></td><td>$7,443 + $1,741</td><td><strong>$9,184</strong></td></tr>
+        <tr><td>Deductible half</td><td>$9,184 &divide; 2</td><td>$4,592</td></tr>
+        <tr><td>Quarterly set-aside (SE tax only)</td><td>$9,184 &divide; 4</td><td>$2,296</td></tr>
+      </table></div>
+      <p>The $4,592 deduction reduces the income your federal income tax is calculated on, whether or not you itemize. The $2,296 per quarter covers SE tax only; income tax comes on top, which is why many freelancers set aside 25–30% of each payment. Our <a href="paycheck-tax-estimator.html">paycheck and 1099 estimator</a> combines SE tax with federal and state income tax, and the <a href="guides/w2-vs-1099.html">W-2 vs. 1099 guide</a> compares the same salary in both worlds.</p>
+
+      <h2>The Social Security cap and the extra Medicare tax</h2>
+      <p>The 12.4% Social Security part has a ceiling: for 2026 it applies only to the first <strong>$184,500</strong> of combined wages and self-employment income (the Social Security wage base), so it can never exceed $22,878. Medicare has no cap — the 2.9% applies to every dollar — and an <strong>Additional Medicare Tax of 0.9%</strong> applies above $200,000 (single), $250,000 (married filing jointly), or $125,000 (married filing separately). At $250,000 of net profit as a single filer, SE tax is about $29,851: less than a flat 15.3% suggests, thanks to the cap, with the 0.9% layered on the top slice. W-2 wages consume part of the cap first; enter them above and the calculator shrinks the remaining cap.</p>
+
+      <h2>Paying it: quarterly estimated taxes</h2>
+      <p>Nobody withholds tax from a 1099 payment, so the IRS expects quarterly estimated payments (Form 1040-ES), generally due in mid-April, mid-June, mid-September, and mid-January, covering both SE tax and income tax. Underpaying can trigger a penalty even if you settle in full when you file — the trap that catches first-year freelancers in April. The quarterly figure above is SE tax alone; add expected income tax before deciding what to transfer, and move a fixed percentage of every payment into a separate savings account the day it arrives.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Applying 15.3% to gross billings.</strong> SE tax is on net profit after deductible expenses; every $1,000 of legitimate expenses saves about $141 of SE tax at typical incomes, plus income tax.</li>
+        <li><strong>Forgetting income tax.</strong> SE tax is only the payroll-tax layer; federal and usually state income tax are a second bill on the same profit.</li>
+        <li><strong>Assuming the deductible half cuts the SE tax.</strong> It reduces taxable income for income tax; the SE tax itself is calculated first, in full.</li>
+        <li><strong>Ignoring the cap or the 0.9% surtax.</strong> Above the wage base the effective rate falls; above the Medicare threshold it ticks back up.</li>
+        <li><strong>Skipping quarterly payments in year one.</strong> Small, regular payments beat one large April surprise with penalties.</li>
+      </ul>
+      <p>One small mercy: net self-employment earnings under $400 for the year generally owe no SE tax, though income tax rules still apply. Comparing a job offer with contract work? Benefits, paid time off, and a 401(k) match all have dollar values too — see our <a href="guides/paycheck-deductions-explained.html">paycheck deductions guide</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is the self-employment tax rate for 2026?</h3>
+      <p>The rate is 15.3% — 12.4% for Social Security plus 2.9% for Medicare — applied to 92.35% of your net self-employment profit. The Social Security part applies only up to the 2026 wage base of $184,500, and an extra 0.9% Medicare tax can apply above the filing-status threshold.</p>
+      <h3>Do I pay self-employment tax on gross income or net profit?</h3>
+      <p>On net profit: what is left after ordinary and necessary business expenses. If you bill $80,000 and spend $15,000 on deductible business costs, self-employment tax is based on the $65,000 net figure, not the $80,000 you invoiced.</p>
+      <h3>Is half of self-employment tax really deductible?</h3>
+      <p>Yes. You can deduct one-half of your self-employment tax (excluding any Additional Medicare Tax) when calculating adjusted gross income for federal income tax. You do not need to itemize, but the deduction does not reduce the self-employment tax itself.</p>
+      <h3>How much should I set aside for quarterly estimated taxes?</h3>
+      <p>Start with one quarter of your expected annual self-employment tax, then add federal and state income tax. Many freelancers set aside 25–30% of each payment and refine it once they know their effective rate.</p>
+      <h3>What if I have both W-2 wages and 1099 income?</h3>
+      <p>Your W-2 wages use up part of the Social Security wage base first, so less of your self-employment income is subject to the 12.4% Social Security part. Enter your W-2 wages in the calculator above and it reduces the remaining cap for you.</p>
+
+      <p style="font-size:0.85rem; color:#64748B;">Updated December 21, 2026. Educational estimates only, not tax advice. Figures use the 2026 Social Security wage base of $184,500; verify current thresholds with the IRS or a licensed tax professional before filing.</p>
+    </article>
+  </div>
+</section>
+
+  </main>
+  <div id="pfc-footer"></div>
+  <script src="components.js"></script>
+  <script>
+(function() {
+  bindSliderAndInput('se-net', 'se-net-s', calcSE);
+  ['se-status', 'se-w2'].forEach(id => document.getElementById(id).addEventListener('input', calcSE));
+
+  function calcSE() {
+    const net = Math.max(0, parseFloat(document.getElementById('se-net').value) || 0);
+    const w2 = Math.max(0, parseFloat(document.getElementById('se-w2').value) || 0);
+    const status = document.getElementById('se-status').value;
+    const thresholds = { single: 200000, married: 250000, separate: 125000 };
+    const threshold = thresholds[status] || 200000;
+    const ssCap2026 = 184500;
+
+    const taxable = net * 0.9235;
+    let ss = 0, med = 0, addl = 0;
+    if (taxable >= 400) {
+      const remainingCap = Math.max(0, ssCap2026 - w2);
+      ss = Math.min(taxable, remainingCap) * 0.124;
+      med = taxable * 0.029;
+      const remainingThreshold = Math.max(0, threshold - w2);
+      addl = Math.max(0, taxable - remainingThreshold) * 0.009;
+    }
+    const total = ss + med + addl;
+    const half = (ss + med) / 2;
+    const effRate = net > 0 ? (total / net) * 100 : 0;
+
+    document.getElementById('se-total').textContent = fmtUSD(total);
+    document.getElementById('se-sub').textContent = 'Effective rate: ' + effRate.toFixed(1) + '% of net profit';
+    document.getElementById('se-taxable').textContent = fmtUSD(taxable);
+    document.getElementById('se-ss').textContent = fmtUSD(ss);
+    document.getElementById('se-med').textContent = fmtUSD(med);
+    document.getElementById('se-addl').textContent = fmtUSD(addl);
+    document.getElementById('se-half').textContent = fmtUSD(half);
+    document.getElementById('se-quarterly').textContent = fmtUSD(total / 4);
+    document.getElementById('se-monthly').textContent = total > 0
+      ? 'That is about ' + fmtUSD(total / 12) + ' a month for self-employment tax alone — add federal and state income tax before setting your quarterly payment.'
+      : '';
+
+    const alert = document.getElementById('se-alert');
+    if (net > 0 && taxable < 400) {
+      alert.style.display = 'block';
+      alert.innerHTML = '<strong>Under the $400 threshold:</strong> net self-employment earnings below $400 generally owe no self-employment tax, though income tax rules can still apply.';
+    } else {
+      alert.style.display = 'none';
+    }
+  }
+  calcSE();
+})();
+  </script>
+</body>
+</html>

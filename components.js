@@ -108,6 +108,7 @@ function renderSharedLayout() {
                 <li><a href="${BASE}401k-calculator.html">401(k) &amp; Employer Match Calculator</a></li>
                 <li><a href="${BASE}auto-loan-calculator.html">Auto Loan &amp; Early Payoff Calculator</a></li>
                 <li><a href="${BASE}paycheck-tax-estimator.html">U.S. Paycheck &amp; 1099 Tax Estimator</a></li>
+                <li><a href="${BASE}self-employment-tax-calculator.html">Self-Employment Tax Calculator 2026</a></li>
               </ul>
             </div>
             <div>
