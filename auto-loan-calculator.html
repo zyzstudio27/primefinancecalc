@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.S. Auto Loan & Early Payoff Savings Calculator | PrimeFinanceCalc</title>
+  <meta name="description" content="Calculate out-the-door car payments with state sales tax, trade-in credit, dealer fees, negative equity risk, and early payoff savings." />
+  <link rel="canonical" href="https://primefinancecalc.com/auto-loan-calculator.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPWP84V7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W2YPWP84V7');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="pfc-header"></div>
+  <main>
+    
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Auto Loan &amp; Early Payoff Calculator</div>
+    <h1>U.S. Auto Loan &amp; Early Payoff Savings Calculator</h1>
+    <p>Calculate your true out-the-door car payment including sales tax, trade-in credit, dealer fees, and extra monthly principal savings.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="calc-workspace">
+      <div class="panel">
+        <h2>Vehicle &amp; Financing Details</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="a-price">Vehicle Price ($)</label>
+            <input type="number" id="a-price" value="32000" min="1000" step="500" />
+            <input type="range" id="a-price-s" value="32000" min="5000" max="100000" step="500" />
+          </div>
+          <div class="form-group">
+            <label for="a-down">Down Payment / Trade-In ($)</label>
+            <input type="number" id="a-down" value="4000" min="0" step="250" />
+            <input type="range" id="a-down-s" value="4000" min="0" max="40000" step="250" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="a-tax">State Sales Tax (%)</label>
+            <input type="number" id="a-tax" value="6.5" min="0" max="15" step="0.25" />
+          </div>
+          <div class="form-group">
+            <label for="a-fees">Title, Doc &amp; Dealer Fees ($)</label>
+            <input type="number" id="a-fees" value="650" min="0" step="50" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="a-term">Loan Term (Months)</label>
+            <select id="a-term">
+              <option value="36">36 Months (3 Years)</option>
+              <option value="48">48 Months (4 Years)</option>
+              <option value="60" selected>60 Months (5 Years)</option>
+              <option value="72">72 Months (6 Years)</option>
+              <option value="84">84 Months (7 Years)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="a-apr">Interest Rate (APR %)</label>
+            <input type="number" id="a-apr" value="6.9" min="0" max="30" step="0.1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="a-extra">Extra Monthly Payment ($/mo)</label>
+          <input type="number" id="a-extra" value="75" min="0" step="15" />
+          <input type="range" id="a-extra-s" value="75" min="0" max="1000" step="15" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Monthly Car Payment &amp; Total Loan Cost</h2>
+          <button type="button" class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="result-hero">
+          <div class="label">Estimated Monthly Car Payment</div>
+          <div class="big-number" id="a-mo">$0</div>
+          <div class="sub" id="a-loan-sub">Total Financed Amount: $0 (incl. tax &amp; fees)</div>
+        </div>
+
+        <div id="a-term-warn" class="alert-box alert-warning" style="display:none;"></div>
+        <div id="a-save-box" class="alert-box alert-success" style="display:none;"></div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="m-label">Total Financed Principal</div>
+            <div class="m-val" id="a-fin">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Sales Tax &amp; Fees</div>
+            <div class="m-val" id="a-taxfees">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Total Interest (Standard)</div>
+            <div class="m-val" id="a-int">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Total Out-of-Pocket Cost</div>
+            <div class="m-val" id="a-tot">$0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <article class="editorial">
+      <h2>Avoiding Negative Equity ("Underwater" Car Loans) in the U.S.</h2>
+      <p>
+        With average new vehicle prices exceeding $47,000, many U.S. dealerships push <strong>72-month and 84-month auto loans</strong> to make monthly payments appear lower. Because a new car depreciates by roughly 20% in its first year and 50% within four years, stretching a loan beyond 60 months almost guarantees you will owe more than the car is worth for years.
+      </p>
+      <h3>The 20/4/10 Rule for Smart Car Buying</h3>
+      <ul>
+        <li><strong>20% Down Payment:</strong> Put at least 20% down (cash plus trade-in equity) to offset immediate first-year depreciation and sales tax.</li>
+        <li><strong>4-Year (48-Month) Term:</strong> Keep financing to 48 months (or 60 months maximum) so you build equity rapidly.</li>
+        <li><strong>10% of Gross Income:</strong> Keep your total monthly auto payment, insurance, fuel, and maintenance under 10% of your gross monthly income.</li>
+      </ul>
+      <p style="margin-top:18px;">Read the guide: <a href="guides/20-4-10-rule.html">The 20/4/10 Rule for Buying a Car</a></p>
+    </article>
+  </div>
+</section>
+
+
+<section class="section"><div class="container"><div class="editorial">
+<h2>How to use this calculator well</h2>
+<p>Enter the out-the-door price — including taxes and fees — rather than the advertised price, then your down payment, the APR from a real quote if you have one, and the term. Compare at least two terms side by side and look at total interest, not just the monthly payment. Getting a quote from your bank or credit union before visiting a dealer gives you a rate to negotiate against. The <a href="guides/20-4-10-rule.html">20/4/10 rule</a> is a quick affordability test: 20% down, four years maximum, total car costs under 10% of gross income.</p>
+<h2>A worked example</h2>
+<p>Financing $32,000 at 8.5%: 48 months costs $789 a month and about $5,860 in interest; 72 months drops the payment to $569 but raises interest to about $8,961; 84 months is $507 a month and about $10,568 in interest. Longer terms also keep you underwater — owing more than the car is worth — for years. Our <a href="guides/auto-loan-total-cost.html">true cost of a car loan guide</a> explains depreciation, negative equity, and the rollover spiral.</p>
+<h2>Methodology and assumptions</h2>
+<p>Payments use standard amortization with monthly compounding; extra payments are applied to principal. Insurance, fuel, maintenance, and depreciation are not in the loan figures — budget them separately, because together they often rival the payment itself.</p>
+<h2>Frequently asked questions</h2>
+<h3>What APR should I expect?</h3>
+<p>It depends on credit score, term, vehicle age, and lender. Longer terms and older cars usually carry higher rates. A pre-approval quote tells you your real number before a dealer does.</p>
+<h3>Is a bigger down payment always better?</h3>
+<p>It reduces interest and negative-equity risk. The exception is promotional 0% financing, where keeping cash invested or saved can make sense if the price was not inflated to fund the offer.</p>
+<h3>Should I pay extra on the loan or save?</h3>
+<p>After capturing any 401(k) match and clearing credit card debt, compare the loan APR with savings yields. At 8.5%, extra principal is a guaranteed 8.5% return.</p>
+<p style="font-size:0.85rem; color:#64748B;">Updated December 17, 2026. Educational estimates only, not a loan offer or financial advice.</p>
+</div></div></section>
+
+  </main>
+  <div id="pfc-footer"></div>
+  <script src="components.js"></script>
+  <script>
+(function() {
+  bindSliderAndInput('a-price', 'a-price-s', calcAuto);
+  bindSliderAndInput('a-down', 'a-down-s', calcAuto);
+  bindSliderAndInput('a-extra', 'a-extra-s', calcAuto);
+  ['a-tax', 'a-fees', 'a-term', 'a-apr'].forEach(id => document.getElementById(id).addEventListener('input', calcAuto));
+
+  function calcAuto() {
+    const price = Math.max(0, parseFloat(document.getElementById('a-price').value) || 0);
+    const down = Math.max(0, parseFloat(document.getElementById('a-down').value) || 0);
+    const taxRate = Math.max(0, parseFloat(document.getElementById('a-tax').value) || 0) / 100;
+    const fees = Math.max(0, parseFloat(document.getElementById('a-fees').value) || 0);
+    const months = parseInt(document.getElementById('a-term').value, 10) || 60;
+    const apr = Math.max(0, parseFloat(document.getElementById('a-apr').value) || 0) / 100;
+    const extra = Math.max(0, parseFloat(document.getElementById('a-extra').value) || 0);
+
+    const salesTax = price * taxRate;
+    const totalCashPrice = price + salesTax + fees;
+    const financed = Math.max(0, totalCashPrice - down);
+    const mRate = apr / 12;
+
+    let baseMo = 0;
+    if (financed > 0) {
+      if (mRate === 0) baseMo = financed / months;
+      else baseMo = financed * (mRate * Math.pow(1 + mRate, months)) / (Math.pow(1 + mRate, months) - 1);
+    }
+
+    const totalIntStd = Math.max(0, (baseMo * months) - financed);
+    document.getElementById('a-mo').textContent = fmtUSD(baseMo, 2);
+    document.getElementById('a-loan-sub').textContent = `Total Financed Amount: ${fmtUSD(financed)} (incl. ${fmtUSD(salesTax + fees)} tax & fees)`;
+    document.getElementById('a-fin').textContent = fmtUSD(financed);
+    document.getElementById('a-taxfees').textContent = fmtUSD(salesTax + fees);
+    document.getElementById('a-int').textContent = fmtUSD(totalIntStd);
+    document.getElementById('a-tot').textContent = fmtUSD(totalCashPrice + totalIntStd);
+
+    const warnEl = document.getElementById('a-term-warn');
+    if (months >= 72) {
+      warnEl.style.display = 'block';
+      warnEl.innerHTML = `<strong>Negative Equity Risk (${months} Months):</strong> Loans of 72&ndash;84 months carry high risk of owing more than the vehicle's resale value during the first 3&ndash;4 years.`;
+    } else {
+      warnEl.style.display = 'none';
+    }
+
+    const saveEl = document.getElementById('a-save-box');
+    if (extra > 0 && financed > 0) {
+      let bal = financed, mAct = 0, intAct = 0;
+      while (bal > 0.01 && mAct < months) {
+        mAct++;
+        const i = bal * mRate;
+        let p = (baseMo - i) + extra;
+        if (p > bal) p = bal;
+        bal -= p;
+        intAct += i;
+      }
+      saveEl.style.display = 'block';
+      saveEl.innerHTML = `<strong>Early Payoff Savings:</strong> Adding ${fmtUSD(extra)}/mo saves <strong>${fmtUSD(Math.max(0, totalIntStd - intAct))}</strong> in interest and finishes your loan <strong>${months - mAct} months early</strong>.`;
+    } else {
+      saveEl.style.display = 'none';
+    }
+  }
+  calcAuto();
+})();
+</script>
+
+</body>
+</html>
+

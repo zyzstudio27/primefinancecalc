@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.S. Paycheck & 1099 Self-Employment Tax Estimator | PrimeFinanceCalc</title>
+  <meta name="description" content="Estimate net take-home pay per paycheck for W-2 employees and 1099 contractors including Federal brackets, FICA/SE tax, and state tax." />
+  <link rel="canonical" href="https://primefinancecalc.com/paycheck-tax-estimator.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPWP84V7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W2YPWP84V7');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="pfc-header"></div>
+  <main>
+    
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; U.S. Paycheck &amp; 1099 Tax Estimator</div>
+    <h1>U.S. Paycheck &amp; 1099 Self-Employment Tax Estimator</h1>
+    <p>Estimate net take-home pay per paycheck after Federal income tax, FICA / Self-Employment tax, state tax, and pre-tax 401(k)/HSA deductions.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="calc-workspace">
+      <div class="panel">
+        <h2>Income &amp; Tax Filing Profile</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="t-type">Worker Classification</label>
+            <select id="t-type">
+              <option value="w2" selected>W-2 Salaried / Hourly Employee</option>
+              <option value="1099">1099 Independent Contractor / LLC</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="t-status">Federal Filing Status</label>
+            <select id="t-status">
+              <option value="single" selected>Single</option>
+              <option value="married">Married Filing Jointly</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="t-gross">Annual Gross Income ($)</label>
+            <input type="number" id="t-gross" value="90000" min="5000" step="1000" />
+            <input type="range" id="t-gross-s" value="90000" min="20000" max="400000" step="2000" />
+          </div>
+          <div class="form-group">
+            <label for="t-freq">Pay Frequency</label>
+            <select id="t-freq">
+              <option value="26" selected>Biweekly (26 Paychecks/yr)</option>
+              <option value="24">Semi-Monthly (24 Paychecks/yr)</option>
+              <option value="12">Monthly (12 Paychecks/yr)</option>
+              <option value="52">Weekly (52 Paychecks/yr)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="t-state">Effective State Tax Rate (%)</label>
+            <select id="t-state">
+              <option value="0">0% (TX, FL, WA, NV, TN, WY, SD, AK, NH)</option>
+              <option value="3.5">~3.5% (PA, IN, AZ, CO, IL, MI)</option>
+              <option value="5.0" selected>~5.0% (GA, NC, VA, MA, OH, MD)</option>
+              <option value="7.5">~7.5% (NJ, OR, MN, DC)</option>
+              <option value="9.3">~9.3% (CA, NY)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="t-pretax">Pre-Tax 401(k) / HSA ($/yr)</label>
+            <input type="number" id="t-pretax" value="5400" min="0" step="250" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Estimated Net Take-Home Pay</h2>
+          <button type="button" class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="result-hero">
+          <div class="label" id="t-freq-label">Estimated Net Pay Per Biweekly Paycheck</div>
+          <div class="big-number" id="t-net-check">$0</div>
+          <div class="sub" id="t-net-annual">Annual Net Take-Home: $0 | Effective Total Tax Rate: 0%</div>
+        </div>
+
+        <div id="t-1099-alert" class="alert-box alert-warning" style="display:none;"></div>
+
+        <div class="bar-visual">
+          <div class="stacked-bar" id="t-bar"></div>
+          <div class="legend-list">
+            <span class="legend-item"><i class="swatch" style="background:#059669;"></i> Net Take-Home</span>
+            <span class="legend-item"><i class="swatch" style="background:#0F172A;"></i> Federal Tax</span>
+            <span class="legend-item"><i class="swatch" style="background:#2563EB;"></i> FICA / SE Tax</span>
+            <span class="legend-item"><i class="swatch" style="background:#D97706;"></i> State Tax &amp; Pre-Tax</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="m-label">Federal Income Tax (Annual)</div>
+            <div class="m-val" id="t-fed">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label" id="t-fica-label">FICA Payroll Tax (7.65%)</div>
+            <div class="m-val" id="t-fica">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Estimated State Tax</div>
+            <div class="m-val" id="t-st-val">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Pre-Tax 401(k)/HSA Savings</div>
+            <div class="m-val" style="color:#059669;" id="t-pt-val">$0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <article class="editorial">
+      <h2>W-2 Employee vs. 1099 Independent Contractor Taxes Explained</h2>
+      <p>
+        One of the biggest surprises for new freelancers, rideshare drivers, and independent consultants in the United States is the <strong>15.3% Self-Employment (SE) tax</strong>. As a W-2 employee, your employer pays half of your Social Security (6.2%) and Medicare (1.45%) taxes, leaving you with 7.65% deducted from your paycheck. As a 1099 contractor, you pay both halves (15.3% on 92.35% of net self-employment earnings), though you can deduct half of the SE tax when calculating federal taxable income.
+      </p>
+      <p style="margin-top:18px;">Read the guide: <a href="guides/w2-vs-1099.html">W-2 vs. 1099: How Your Paycheck (and Taxes) Really Differ</a></p>
+    </article>
+  </div>
+</section>
+
+
+<section class="section"><div class="container"><div class="editorial">
+<h2>How to use this estimator well</h2>
+<p>Enter your gross salary or expected contract income, filing status, and pay frequency. If you contribute to a traditional 401(k), include it: those contributions reduce taxable income, so they change the federal tax estimate as well as your take-home. Contractors should enter net self-employment income (after business expenses), because self-employment tax is calculated on that figure, not on gross billings. The <a href="guides/w2-vs-1099.html">W-2 vs. 1099 guide</a> explains why the same $65,000 is taxed so differently in the two cases.</p>
+<h2>A worked example</h2>
+<p>A single filer earning $65,000 as a W-2 employee pays roughly $4,972 in Social Security and Medicare and about $5,749 in federal income tax, before state tax and benefit premiums. The same $65,000 as net 1099 income owes about $9,185 in self-employment tax — both halves of FICA — partly offset by deducting half of it before income tax. Every line on a pay stub is explained in our <a href="guides/paycheck-deductions-explained.html">paycheck deductions guide</a>, with examples at $45,000 and $95,000 too.</p>
+<h2>Methodology and assumptions</h2>
+<p>Federal income tax uses progressive brackets and the standard deduction for the selected filing status. FICA applies 6.2% Social Security up to the wage cap and 1.45% Medicare; self-employment tax applies 15.3% to 92.35% of net income, with half deductible. State taxes vary widely and are estimated separately where shown. This is a planning estimate, not a tax return.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why is my refund so large (or my bill so big)?</h3>
+<p>Withholding is an estimate set by your W-4. A large refund usually means too much was withheld each paycheck; a balance due can mean too little, or income with no withholding, such as contract work.</p>
+<h3>How much should contractors set aside?</h3>
+<p>A common starting point is 25–30% of each payment in a separate account for quarterly estimated taxes, refined once you know your effective rate.</p>
+<h3>Does a raise ever reduce take-home pay?</h3>
+<p>No. Higher brackets apply only to income inside them. A raise always increases gross and, after tax, net pay.</p>
+<p style="font-size:0.85rem; color:#64748B;">Updated December 17, 2026. Educational estimates only, not tax advice.</p>
+</div></div></section>
+
+  </main>
+  <div id="pfc-footer"></div>
+  <script src="components.js"></script>
+  <script>
+(function() {
+  bindSliderAndInput('t-gross', 't-gross-s', calcTax);
+  ['t-type', 't-status', 't-freq', 't-state', 't-pretax'].forEach(id => document.getElementById(id).addEventListener('input', calcTax));
+
+  function calcProgressiveFed(taxable, married) {
+    if (taxable <= 0) return 0;
+    const brackets = married ? [
+      [23850, 0.10], [96950, 0.12], [206700, 0.22], [394600, 0.24], [501050, 0.32], [751600, 0.35], [Infinity, 0.37]
+    ] : [
+      [11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [Infinity, 0.37]
+    ];
+    let tax = 0, prev = 0;
+    for (const [cap, rate] of brackets) {
+      if (taxable > prev) {
+        tax += (Math.min(taxable, cap) - prev) * rate;
+        prev = cap;
+      } else break;
+    }
+    return tax;
+  }
+
+  function calcTax() {
+    const workerType = document.getElementById('t-type').value;
+    const married = document.getElementById('t-status').value === 'married';
+    const gross = Math.max(0, parseFloat(document.getElementById('t-gross').value) || 0);
+    const freq = parseInt(document.getElementById('t-freq').value, 10) || 26;
+    const stateRate = (parseFloat(document.getElementById('t-state').value) || 0) / 100;
+    const pretax = Math.min(gross, Math.max(0, parseFloat(document.getElementById('t-pretax').value) || 0));
+
+    const ssCap = 176100;
+    let fica = 0, seDeduction = 0;
+
+    if (workerType === 'w2') {
+      fica = Math.min(gross, ssCap) * 0.062 + gross * 0.0145 + Math.max(0, gross - (married ? 250000 : 200000)) * 0.009;
+      document.getElementById('t-fica-label').textContent = 'FICA Payroll Tax (7.65%)';
+    } else {
+      const netSE = gross * 0.9235;
+      fica = Math.min(netSE, ssCap) * 0.124 + netSE * 0.029 + Math.max(0, netSE - (married ? 250000 : 200000)) * 0.009;
+      seDeduction = fica * 0.5;
+      document.getElementById('t-fica-label').textContent = '1099 Self-Employment Tax (15.3%)';
+    }
+
+    const stdDed = married ? 30000 : 15000;
+    const fedTax = calcProgressiveFed(Math.max(0, gross - pretax - seDeduction - stdDed), married);
+    const stateTax = Math.max(0, (gross - pretax) * stateRate);
+
+    const totalTaxes = fedTax + fica + stateTax;
+    const netAnnual = Math.max(0, gross - totalTaxes - pretax);
+    const netCheck = netAnnual / freq;
+    const effRate = gross > 0 ? (totalTaxes / gross) * 100 : 0;
+
+    const freqNames = { 26: 'Biweekly', 24: 'Semi-Monthly', 12: 'Monthly', 52: 'Weekly' };
+    document.getElementById('t-freq-label').textContent = `Estimated Net Pay Per ${freqNames[freq] || ''} Paycheck`;
+    document.getElementById('t-net-check').textContent = fmtUSD(netCheck, 2);
+    document.getElementById('t-net-annual').textContent = `Annual Net Take-Home: ${fmtUSD(netAnnual)} | Effective Tax Burden: ${effRate.toFixed(1)}%`;
+
+    document.getElementById('t-fed').textContent = fmtUSD(fedTax);
+    document.getElementById('t-fica').textContent = fmtUSD(fica);
+    document.getElementById('t-st-val').textContent = fmtUSD(stateTax);
+    document.getElementById('t-pt-val').textContent = fmtUSD(pretax);
+
+    const safeG = gross > 0 ? gross : 1;
+    document.getElementById('t-bar').innerHTML = `
+      <div class="bar-seg" style="width:${(netAnnual / safeG) * 100}%; background:#059669;"></div>
+      <div class="bar-seg" style="width:${(fedTax / safeG) * 100}%; background:#0F172A;"></div>
+      <div class="bar-seg" style="width:${(fica / safeG) * 100}%; background:#2563EB;"></div>
+      <div class="bar-seg" style="width:${((stateTax + pretax) / safeG) * 100}%; background:#D97706;"></div>
+    `;
+
+    const alert1099 = document.getElementById('t-1099-alert');
+    if (workerType === '1099') {
+      alert1099.style.display = 'block';
+      alert1099.innerHTML = `<strong>1099 Quarterly Reserve Tip:</strong> Set aside roughly <strong>${fmtUSD(totalTaxes / 4)} per quarter</strong> (${((totalTaxes / safeG)*100).toFixed(1)}% of gross receipts) in a separate high-yield savings account for IRS Form 1040-ES payments.`;
+    } else {
+      alert1099.style.display = 'none';
+    }
+  }
+  calcTax();
+})();
+</script>
+
+</body>
+</html>
+

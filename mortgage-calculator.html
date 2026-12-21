@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>True U.S. Mortgage Calculator (PITI, PMI & Extra Payments) | PrimeFinanceCalc</title>
+  <meta name="description" content="Calculate your full U.S. monthly mortgage payment including Principal, Interest, Property Tax, Homeowners Insurance, PMI drop-off, HOA fees, and extra principal savings." />
+  <link rel="canonical" href="https://primefinancecalc.com/mortgage-calculator.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is included in a PITI mortgage payment?","acceptedAnswer":{"@type":"Answer","text":"PITI stands for Principal, Interest, Property Taxes, and Homeowners Insurance. If your down payment is under 20%, lenders also add Private Mortgage Insurance (PMI) and any monthly HOA dues."}},{"@type":"Question","name":"When does PMI automatically cancel on a conventional U.S. mortgage?","acceptedAnswer":{"@type":"Answer","text":"Under the federal Homeowners Protection Act, you can request PMI removal once your loan balance reaches 80% of the home's original purchase value, and lenders must automatically terminate it at 78% LTV."}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPWP84V7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W2YPWP84V7');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="pfc-header"></div>
+  <main>
+    
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; True U.S. Mortgage Calculator</div>
+    <h1>True U.S. Mortgage Calculator (PITI + PMI + Extra Payments)</h1>
+    <p>Adjust the sliders to model your complete monthly house payment, PMI drop-off timeline, and extra principal interest savings.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="calc-workspace">
+      <div class="panel">
+        <h2>Loan &amp; Property Inputs</h2>
+        <div class="form-group">
+          <label for="m-price">Home Purchase Price ($)</label>
+          <input type="number" id="m-price" value="425000" min="50000" max="2500000" step="5000" />
+          <input type="range" id="m-price-s" value="425000" min="50000" max="1500000" step="5000" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-down">Down Payment ($)</label>
+            <input type="number" id="m-down" value="42500" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="m-down-pct">Down Payment (%)</label>
+            <input type="number" id="m-down-pct" value="10" min="0" max="90" step="0.5" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-term">Loan Term</label>
+            <select id="m-term">
+              <option value="30" selected>30-Year Fixed</option>
+              <option value="20">20-Year Fixed</option>
+              <option value="15">15-Year Fixed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="m-rate">Interest Rate (APR %)</label>
+            <input type="number" id="m-rate" value="6.65" min="1" max="15" step="0.05" />
+            <input type="range" id="m-rate-s" value="6.65" min="2" max="12" step="0.05" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-tax">Annual Property Tax ($/yr)</label>
+            <input type="number" id="m-tax" value="4800" min="0" step="100" />
+          </div>
+          <div class="form-group">
+            <label for="m-ins">Homeowners Insurance ($/yr)</label>
+            <input type="number" id="m-ins" value="1800" min="0" step="50" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-hoa">Monthly HOA Fees ($/mo)</label>
+            <input type="number" id="m-hoa" value="0" min="0" step="10" />
+          </div>
+          <div class="form-group">
+            <label for="m-extra">Extra Monthly Principal ($/mo)</label>
+            <input type="number" id="m-extra" value="150" min="0" max="5000" step="25" />
+            <input type="range" id="m-extra-s" value="150" min="0" max="1500" step="25" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Monthly Payment &amp; Amortization</h2>
+          <button type="button" class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+        </div>
+
+        <div class="result-hero">
+          <div class="label">Total Estimated Monthly Payment (PITI + PMI + HOA)</div>
+          <div class="big-number" id="m-total-mo">$0</div>
+          <div class="sub" id="m-loan-summary">Loan Amount: $0 | Base P&amp;I: $0/mo</div>
+        </div>
+
+        <div id="m-pmi-alert" class="alert-box alert-warning" style="display:none;"></div>
+        <div id="m-extra-alert" class="alert-box alert-success" style="display:none;"></div>
+
+        <div class="bar-visual">
+          <div class="stacked-bar" id="m-bar"></div>
+          <div class="legend-list">
+            <span class="legend-item"><i class="swatch" style="background:#0F172A;"></i> Principal &amp; Interest</span>
+            <span class="legend-item"><i class="swatch" style="background:#059669;"></i> Property Tax</span>
+            <span class="legend-item"><i class="swatch" style="background:#2563EB;"></i> Insurance</span>
+            <span class="legend-item"><i class="swatch" style="background:#D97706;"></i> PMI / HOA</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="m-label">Principal &amp; Interest (Base)</div>
+            <div class="m-val" id="m-pi">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Property Tax + Insurance</div>
+            <div class="m-val" id="m-ti">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Estimated PMI + HOA</div>
+            <div class="m-val" id="m-pmi-hoa">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Total Interest Over Loan</div>
+            <div class="m-val" id="m-total-int">$0</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.96rem; margin:16px 0 8px; color:#0F172A;">Annual Amortization Schedule (First 10 Years)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Principal Paid</th>
+                <th>Interest Paid</th>
+                <th>Ending Balance</th>
+              </tr>
+            </thead>
+            <tbody id="m-schedule-body"></tbody>
+          </table>
+        </div>
+
+        <div class="next-step-card">
+          <div>
+            <strong>Planning to Eliminate High-APR Debt Before Buying?</strong>
+            <span>Lowering credit card utilization boosts your mortgage credit tier and lowers your APR.</span>
+          </div>
+          <a href="credit-card-payoff.html" class="btn-primary">Check Debt Payoff &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="editorial">
+      <h2>Understanding Your Complete U.S. Mortgage Payment (PITI &amp; PMI)</h2>
+      <p>
+        When lenders quote a mortgage payment in the United States, they frequently advertise only <strong>Principal and Interest (P&amp;I)</strong>. In reality, almost all lenders collect funds each month into an escrow account to cover local county property taxes and homeowners insurance, creating what is known as a <strong>PITI payment</strong>.
+      </p>
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <h4>When does PMI automatically cancel on a conventional U.S. mortgage?</h4>
+        <p>Under the federal Homeowners Protection Act, you can request PMI removal once your loan balance reaches 80% of the home's original purchase value, and lenders must automatically terminate it at 78% LTV.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How much income do I need for this monthly payment (28/36 Rule)?</h4>
+        <p>Most U.S. underwriters recommend keeping your total PITI + HOA payment at or below <strong>28% of gross monthly household income</strong>, and total monthly debt payments (including auto and student loans) below 36% to 43%.</p>
+      </div>
+      <p style="margin-top:18px;">Read the guide: <a href="guides/pmi.html">How Private Mortgage Insurance (PMI) Works — and How to Get Rid of It</a></p>
+    </article>
+  </div>
+</section>
+
+
+<section class="section"><div class="container"><div class="editorial">
+<h2>How to use this calculator well</h2>
+<p>Start with the home price and your realistic down payment, then set the interest rate from an actual lender quote if you have one — a half-point difference changes the payment more than most people expect. Enter your county's property tax rate and a homeowners insurance estimate rather than leaving the defaults: together they often add $450 to $1,100 a month on top of principal and interest, and leaving them out is the most common reason a "payment" found online does not match the lender's estimate. If your down payment is under 20%, keep PMI switched on; our <a href="guides/pmi.html">PMI guide</a> explains what it costs and the exact equity thresholds for removing it.</p>
+<h2>A worked example</h2>
+<p>A $400,000 home with 10% down at 6.5% over 30 years gives a $360,000 loan and a principal-and-interest payment of about $2,275 a month, before taxes, insurance, and PMI. Adding $200 a month of extra principal pays the loan off in about 23 years 11 months instead of 30, and saves roughly $108,900 in interest. Try $100, $300, and $500 in the extra-payment field and watch both the payoff date and total interest — the <a href="guides/extra-mortgage-payments.html">extra payments guide</a> has the full table and the order-of-operations advice (match and card debt first).</p>
+<h2>Methodology and assumptions</h2>
+<p>Payments use the standard amortization formula with monthly compounding. PMI, when enabled, is estimated as an annual percentage of the loan balance and drops off at 80% loan-to-value in the model. Property tax and insurance are spread evenly across twelve months, as escrow accounts do. Figures are estimates for planning; your lender's Loan Estimate is the authoritative document for a specific loan.</p>
+<h2>Frequently asked questions</h2>
+<h3>What credit score do I need for the best rate?</h3>
+<p>Rates improve in tiers as scores rise, with the best pricing typically at 740–760 and above. PMI pricing also improves with score, so a stronger score helps twice.</p>
+<h3>Is a 15-year mortgage better than extra payments on a 30-year?</h3>
+<p>A 15-year loan usually carries a lower rate but a much higher required payment. Extra payments on a 30-year loan can match the interest savings while keeping the flexibility to stop in a hard month. Compare both with real quotes.</p>
+<h3>How much house can I afford?</h3>
+<p>Lenders look at debt-to-income ratios, but affordability is personal: a payment that leaves no room for savings, maintenance, and life is too big even if a lender approves it. Model the full PITI + PMI payment, not just principal and interest.</p>
+<p style="font-size:0.85rem; color:#64748B;">Updated December 17, 2026. Educational estimates only, not a loan offer or financial advice.</p>
+</div></div></section>
+
+  </main>
+  <div id="pfc-footer"></div>
+  <script src="components.js"></script>
+  <script>
+(function() {
+  const priceEl = document.getElementById('m-price');
+  const priceSlider = document.getElementById('m-price-s');
+  const downEl = document.getElementById('m-down');
+  const downPctEl = document.getElementById('m-down-pct');
+  const termEl = document.getElementById('m-term');
+  const rateEl = document.getElementById('m-rate');
+  const taxEl = document.getElementById('m-tax');
+  const insEl = document.getElementById('m-ins');
+  const hoaEl = document.getElementById('m-hoa');
+  const extraEl = document.getElementById('m-extra');
+
+  function syncPrice() {
+    const p = parseFloat(priceEl.value) || 0;
+    const pct = parseFloat(downPctEl.value) || 0;
+    downEl.value = Math.round(p * (pct / 100));
+    calcMortgage();
+  }
+
+  priceEl.addEventListener('input', () => { priceSlider.value = priceEl.value; syncPrice(); });
+  priceSlider.addEventListener('input', () => { priceEl.value = priceSlider.value; syncPrice(); });
+
+  downEl.addEventListener('input', () => {
+    const p = parseFloat(priceEl.value) || 0;
+    const d = parseFloat(downEl.value) || 0;
+    if (p > 0) downPctEl.value = ((d / p) * 100).toFixed(1);
+    calcMortgage();
+  });
+
+  downPctEl.addEventListener('input', () => {
+    const p = parseFloat(priceEl.value) || 0;
+    const pct = parseFloat(downPctEl.value) || 0;
+    downEl.value = Math.round(p * (pct / 100));
+    calcMortgage();
+  });
+
+  bindSliderAndInput('m-rate', 'm-rate-s', calcMortgage);
+  bindSliderAndInput('m-extra', 'm-extra-s', calcMortgage);
+  [termEl, taxEl, insEl, hoaEl].forEach(el => el.addEventListener('input', calcMortgage));
+
+  function calcMortgage() {
+    const price = Math.max(0, parseFloat(priceEl.value) || 0);
+    const down = Math.min(price, Math.max(0, parseFloat(downEl.value) || 0));
+    const loan = Math.max(0, price - down);
+    const years = parseInt(termEl.value, 10) || 30;
+    const annualRate = Math.max(0, parseFloat(rateEl.value) || 0) / 100;
+    const monthlyRate = annualRate / 12;
+    const n = years * 12;
+
+    const monthlyTax = (parseFloat(taxEl.value) || 0) / 12;
+    const monthlyIns = (parseFloat(insEl.value) || 0) / 12;
+    const monthlyHoa = parseFloat(hoaEl.value) || 0;
+    const extraMo = Math.max(0, parseFloat(extraEl.value) || 0);
+
+    const ltv = price > 0 ? (loan / price) : 0;
+    const monthlyPmi = ltv > 0.80 ? (loan * 0.0075) / 12 : 0;
+
+    let basePI = 0;
+    if (loan > 0) {
+      if (monthlyRate === 0) basePI = loan / n;
+      else basePI = loan * (monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+    }
+
+    const totalMonthly = basePI + monthlyTax + monthlyIns + monthlyPmi + monthlyHoa;
+    document.getElementById('m-total-mo').textContent = fmtUSD(totalMonthly, 2);
+    document.getElementById('m-loan-summary').textContent = `Loan Amount: ${fmtUSD(loan)} | Base P&I: ${fmtUSD(basePI, 2)}/mo`;
+    document.getElementById('m-pi').textContent = fmtUSD(basePI, 2);
+    document.getElementById('m-ti').textContent = fmtUSD(monthlyTax + monthlyIns, 2);
+    document.getElementById('m-pmi-hoa').textContent = fmtUSD(monthlyPmi + monthlyHoa, 2);
+
+    const safeTotal = totalMonthly > 0 ? totalMonthly : 1;
+    document.getElementById('m-bar').innerHTML = `
+      <div class="bar-seg" style="width:${(basePI / safeTotal) * 100}%; background:#0F172A;"></div>
+      <div class="bar-seg" style="width:${(monthlyTax / safeTotal) * 100}%; background:#059669;"></div>
+      <div class="bar-seg" style="width:${(monthlyIns / safeTotal) * 100}%; background:#2563EB;"></div>
+      <div class="bar-seg" style="width:${((monthlyPmi + monthlyHoa) / safeTotal) * 100}%; background:#D97706;"></div>
+    `;
+
+    let stdInt = 0;
+    let balStd = loan;
+    for (let m = 1; m <= n && balStd > 0; m++) {
+      const i = balStd * monthlyRate;
+      stdInt += i;
+      balStd -= Math.min(balStd, basePI - i);
+    }
+
+    let bal = loan;
+    let totalIntWithExtra = 0;
+    let monthsActual = 0;
+    let pmiDropMonth = 0;
+    const target80 = price * 0.80;
+    const tbody = document.getElementById('m-schedule-body');
+    tbody.innerHTML = '';
+
+    for (let yr = 1; yr <= years; yr++) {
+      let yrPrin = 0;
+      let yrInt = 0;
+      for (let m = 1; m <= 12; m++) {
+        if (bal <= 0.01) break;
+        monthsActual++;
+        const interest = bal * monthlyRate;
+        let principal = (basePI - interest) + extraMo;
+        if (principal > bal) principal = bal;
+        bal -= principal;
+        yrPrin += principal;
+        yrInt += interest;
+        totalIntWithExtra += interest;
+        if (monthlyPmi > 0 && pmiDropMonth === 0 && bal <= target80) pmiDropMonth = monthsActual;
+      }
+      if (yr <= 10 && (yrPrin > 0 || yrInt > 0)) {
+        tbody.innerHTML += `<tr><td>Year ${yr}</td><td>${fmtUSD(yrPrin)}</td><td>${fmtUSD(yrInt)}</td><td>${fmtUSD(Math.max(0, bal))}</td></tr>`;
+      }
+      if (bal <= 0.01) break;
+    }
+
+    document.getElementById('m-total-int').textContent = fmtUSD(totalIntWithExtra);
+
+    const pmiAlert = document.getElementById('m-pmi-alert');
+    if (monthlyPmi > 0) {
+      pmiAlert.style.display = 'block';
+      pmiAlert.innerHTML = `<strong>PMI Active (${fmtUSD(monthlyPmi, 2)}/mo):</strong> Because your down payment is under 20%, PMI applies until your balance drops below ${fmtUSD(target80)} (estimated in <strong>${(pmiDropMonth / 12).toFixed(1)} years</strong>).`;
+    } else {
+      pmiAlert.style.display = 'none';
+    }
+
+    const extraAlert = document.getElementById('m-extra-alert');
+    if (extraMo > 0 && loan > 0) {
+      extraAlert.style.display = 'block';
+      extraAlert.innerHTML = `<strong>Extra Payment Impact:</strong> Adding ${fmtUSD(extraMo)}/mo saves <strong>${fmtUSD(Math.max(0, stdInt - totalIntWithExtra))}</strong> in interest and pays off your mortgage <strong>${(Math.max(0, n - monthsActual) / 12).toFixed(1)} years early</strong>.`;
+    } else {
+      extraAlert.style.display = 'none';
+    }
+  }
+
+  calcMortgage();
+})();
+</script>
+
+</body>
+</html>
+

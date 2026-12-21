@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Card Payoff & Minimum Payment Trap Calculator | PrimeFinanceCalc</title>
+  <meta name="description" content="Compare paying only credit card minimums vs. a fixed monthly payoff plan and see total interest saved." />
+  <link rel="canonical" href="https://primefinancecalc.com/credit-card-payoff.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does paying only the minimum on a credit card take so long?","acceptedAnswer":{"@type":"Answer","text":"Most U.S. card issuers calculate minimum payments as 2% to 3% of your statement balance. As your balance shrinks slowly, your required payment also drops, stretching repayment across 20+ years and compounding high 20%–29% APR interest."}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPWP84V7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W2YPWP84V7');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="pfc-header"></div>
+  <main>
+    
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Credit Card Minimum Payment Trap</div>
+    <h1>Credit Card Payoff &amp; Minimum Payment Trap Calculator</h1>
+    <p>Move the sliders to compare paying only your issuer's minimum monthly payment against a fixed payoff plan.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="calc-workspace">
+      <div class="panel">
+        <h2>Your Credit Card Balance &amp; Terms</h2>
+        <div class="form-group">
+          <label for="cc-bal">Total Credit Card Balance ($)</label>
+          <input type="number" id="cc-bal" value="9500" min="100" max="100000" step="100" />
+          <input type="range" id="cc-bal-s" value="9500" min="500" max="50000" step="250" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cc-apr">Interest Rate (APR %)</label>
+            <input type="number" id="cc-apr" value="24.99" min="0" max="40" step="0.1" />
+            <input type="range" id="cc-apr-s" value="24.99" min="5" max="32" step="0.25" />
+          </div>
+          <div class="form-group">
+            <label for="cc-min-pct">Minimum Payment Rule (%)</label>
+            <select id="cc-min-pct">
+              <option value="0.02" selected>2% of Balance (Min $35)</option>
+              <option value="0.025">2.5% of Balance (Min $35)</option>
+              <option value="0.03">3% of Balance (Min $35)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cc-fixed">Your Target Fixed Monthly Payment ($)</label>
+          <input type="number" id="cc-fixed" value="375" min="25" max="10000" step="15" />
+          <input type="range" id="cc-fixed-s" value="375" min="50" max="2500" step="25" />
+          <div class="hint">Must exceed your first month's interest charge to reduce principal.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Minimum Payment Trap vs. Fixed Plan</h2>
+          <button type="button" class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="result-hero">
+          <div class="label">Total Interest Saved With Your Fixed Plan</div>
+          <div class="big-number" id="cc-saved-int">$0</div>
+          <div class="sub" id="cc-saved-time">Debt-free 0 years faster than paying only minimums</div>
+        </div>
+
+        <div id="cc-warning" class="alert-box alert-danger" style="display:none;"></div>
+
+        <div class="metrics-grid">
+          <div class="metric-box" style="border-left:4px solid #DC2626;">
+            <div class="m-label">Minimum Only: Time to Pay Off</div>
+            <div class="m-val" id="cc-min-time">0 yrs</div>
+          </div>
+          <div class="metric-box" style="border-left:4px solid #DC2626;">
+            <div class="m-label">Minimum Only: Total Interest</div>
+            <div class="m-val" id="cc-min-int">$0</div>
+          </div>
+          <div class="metric-box" style="border-left:4px solid #059669;">
+            <div class="m-label">Fixed Plan: Time to Pay Off</div>
+            <div class="m-val" id="cc-fix-time">0 yrs</div>
+          </div>
+          <div class="metric-box" style="border-left:4px solid #059669;">
+            <div class="m-label">Fixed Plan: Total Interest</div>
+            <div class="m-val" id="cc-fix-int">$0</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Initial Payment</th>
+                <th>Payoff Time</th>
+                <th>Total Interest</th>
+                <th>Total Paid</th>
+              </tr>
+            </thead>
+            <tbody id="cc-compare-body"></tbody>
+          </table>
+        </div>
+
+        <div class="next-step-card">
+          <div>
+            <strong>Redirect Saved Interest Into Your Retirement</strong>
+            <span>Once debt-free, investing $375/mo into a 401(k) compounds rapidly.</span>
+          </div>
+          <a href="401k-calculator.html" class="btn-primary">Model 401(k) Growth &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="editorial">
+      <h2>How the Credit Card Minimum Payment Trap Works in the U.S.</h2>
+      <p>
+        Credit card issuers typically set minimum monthly payments at just <strong>2% to 3% of your statement balance</strong> (or a $35 floor). Because your balance shrinks slightly each month, your required minimum payment also drops&mdash;stretching a $9,500 balance at 24.99% APR across <strong>more than 25 years</strong> and costing over $18,000 in interest alone.
+      </p>
+      <h3>Debt Avalanche vs. Debt Snowball</h3>
+      <ul>
+        <li><strong>The Debt Avalanche Method:</strong> Pay the minimum on all cards, then direct every extra dollar toward the card with the <strong>highest APR</strong> first to minimize total interest paid.</li>
+        <li><strong>The Debt Snowball Method:</strong> Pay off your <strong>smallest balance</strong> first regardless of APR to eliminate monthly bills quickly and build momentum.</li>
+      </ul>
+      <p style="margin-top:18px;">Read the guide: <a href="guides/avalanche-vs-snowball.html">Avalanche vs. Snowball: Which Debt Payoff Method Saves You More?</a></p>
+    </article>
+  </div>
+</section>
+
+
+<section class="section"><div class="container"><div class="editorial">
+<h2>How to use this calculator well</h2>
+<p>Enter the balance and APR from your most recent statement — the APR is printed in the interest-charge section, and using the real one matters because payoff time is very sensitive to it. Then compare the minimum-payment path against a fixed monthly amount you could genuinely sustain. The single most effective change most people make is fixing the payment: minimums shrink as the balance falls, which stretches repayment for years. Our <a href="guides/credit-card-minimum-payment-trap.html">minimum payment trap guide</a> shows the arithmetic in full.</p>
+<h2>A worked example</h2>
+<p>A $6,000 balance at 24.99% APR paid at minimums (interest plus 1% of the balance) takes about 21 years and roughly $11,360 in interest. A fixed $250 a month clears it in about 34 months for roughly $2,403 in interest. If you have several cards, the <a href="guides/avalanche-vs-snowball.html">avalanche vs. snowball guide</a> compares which card to target first with a worked three-card example.</p>
+<h2>Methodology and assumptions</h2>
+<p>Interest is modeled monthly at APR/12 on the outstanding balance, with no new charges, fees, or penalty rates. Minimum payments follow the common issuer formula of interest plus 1% of balance, with a $25 floor; your issuer's exact formula is on your statement. Results are planning estimates, not payoff quotes.</p>
+<h2>Frequently asked questions</h2>
+<h3>Should I pay the card or build savings first?</h3>
+<p>Keep a small starter emergency cushion, capture any employer 401(k) match, then prioritize high-APR card debt over extra savings — the card's rate is far higher than savings yield.</p>
+<h3>Does paying more than the minimum help my credit score?</h3>
+<p>Yes. Lower balances reduce your credit utilization, a major scoring factor, and on-time payments build history. Carrying a balance does not help your score.</p>
+<h3>What about a 0% balance transfer?</h3>
+<p>It can work well if you clear the balance inside the promotional window and the transfer fee beats the interest saved. Read the expiry terms and avoid new charges on the new card.</p>
+<p style="font-size:0.85rem; color:#64748B;">Updated December 17, 2026. Educational estimates only, not financial advice.</p>
+</div></div></section>
+
+  </main>
+  <div id="pfc-footer"></div>
+  <script src="components.js"></script>
+  <script>
+(function() {
+  bindSliderAndInput('cc-bal', 'cc-bal-s', calcCC);
+  bindSliderAndInput('cc-apr', 'cc-apr-s', calcCC);
+  bindSliderAndInput('cc-fixed', 'cc-fixed-s', calcCC);
+  document.getElementById('cc-min-pct').addEventListener('input', calcCC);
+
+  function formatMonths(m) {
+    if (m >= 600) return '50+ years';
+    const yrs = Math.floor(m / 12);
+    const rem = m % 12;
+    if (yrs === 0) return `${rem} mo`;
+    if (rem === 0) return `${yrs} yr`;
+    return `${yrs} yr ${rem} mo`;
+  }
+
+  function calcCC() {
+    const startBal = Math.max(0, parseFloat(document.getElementById('cc-bal').value) || 0);
+    const apr = Math.max(0, parseFloat(document.getElementById('cc-apr').value) || 0) / 100;
+    const mRate = apr / 12;
+    const minPct = parseFloat(document.getElementById('cc-min-pct').value) || 0.02;
+    const fixedPay = Math.max(1, parseFloat(document.getElementById('cc-fixed').value) || 0);
+
+    let bMin = startBal, mMin = 0, intMin = 0;
+    const firstMinPay = Math.max(35, startBal * minPct);
+    while (bMin > 0.01 && mMin < 600) {
+      mMin++;
+      const interest = bMin * mRate;
+      let pay = Math.max(35, bMin * minPct);
+      if (pay <= interest) pay = interest + 5;
+      if (pay > bMin + interest) pay = bMin + interest;
+      intMin += interest;
+      bMin = bMin + interest - pay;
+    }
+
+    const firstInterest = startBal * mRate;
+    const warnEl = document.getElementById('cc-warning');
+    if (fixedPay <= firstInterest && startBal > 0) {
+      warnEl.style.display = 'block';
+      warnEl.innerHTML = `<strong>Payment Too Low:</strong> Your first month's interest alone is <strong>${fmtUSD(firstInterest, 2)}</strong>. Increase your fixed payment above ${fmtUSD(Math.ceil(firstInterest + 10))} to reduce principal.`;
+      document.getElementById('cc-saved-int').textContent = '$0';
+      document.getElementById('cc-fix-time').textContent = 'Never';
+      document.getElementById('cc-fix-int').textContent = 'Infinite';
+      return;
+    } else {
+      warnEl.style.display = 'none';
+    }
+
+    let bFix = startBal, mFix = 0, intFix = 0;
+    while (bFix > 0.01 && mFix < 600) {
+      mFix++;
+      const interest = bFix * mRate;
+      let pay = fixedPay;
+      if (pay > bFix + interest) pay = bFix + interest;
+      intFix += interest;
+      bFix = bFix + interest - pay;
+    }
+
+    document.getElementById('cc-saved-int').textContent = fmtUSD(Math.max(0, intMin - intFix));
+    document.getElementById('cc-saved-time').textContent = `Debt-free ${formatMonths(Math.max(0, mMin - mFix))} faster than paying only minimums`;
+    document.getElementById('cc-min-time').textContent = formatMonths(mMin);
+    document.getElementById('cc-min-int').textContent = fmtUSD(intMin);
+    document.getElementById('cc-fix-time').textContent = formatMonths(mFix);
+    document.getElementById('cc-fix-int').textContent = fmtUSD(intFix);
+
+    document.getElementById('cc-compare-body').innerHTML = `
+      <tr>
+        <td><strong>Minimum Payments Only</strong></td>
+        <td>${fmtUSD(Math.min(startBal, firstMinPay), 2)}/mo</td>
+        <td>${formatMonths(mMin)}</td>
+        <td style="color:#DC2626; font-weight:700;">${fmtUSD(intMin)}</td>
+        <td>${fmtUSD(startBal + intMin)}</td>
+      </tr>
+      <tr>
+        <td><strong>Your Fixed Payment Plan</strong></td>
+        <td>${fmtUSD(fixedPay, 2)}/mo</td>
+        <td>${formatMonths(mFix)}</td>
+        <td style="color:#059669; font-weight:700;">${fmtUSD(intFix)}</td>
+        <td>${fmtUSD(startBal + intFix)}</td>
+      </tr>
+    `;
+  }
+  calcCC();
+})();
+</script>
+
+</body>
+</html>
+

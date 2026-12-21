@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>401(k) & Employer Match Compound Calculator | PrimeFinanceCalc</title>
+  <meta name="description" content="Project your 401(k) retirement balance, free employer matching contributions, compound growth, and 4% rule monthly draw." />
+  <link rel="canonical" href="https://primefinancecalc.com/401k-calculator.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPWP84V7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W2YPWP84V7');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="pfc-header"></div>
+  <main>
+    
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; 401(k) &amp; Employer Match Calculator</div>
+    <h1>401(k) &amp; Employer Match Compound Calculator</h1>
+    <p>Project your retirement nest egg and see how much free employer matching compensation compounds over your career.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="calc-workspace">
+      <div class="panel">
+        <h2>Salary &amp; 401(k) Plan Inputs</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="k-age">Current Age</label>
+            <input type="number" id="k-age" value="32" min="18" max="75" />
+          </div>
+          <div class="form-group">
+            <label for="k-ret">Target Retirement Age</label>
+            <input type="number" id="k-ret" value="65" min="30" max="85" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="k-bal">Current 401(k) Balance ($)</label>
+            <input type="number" id="k-bal" value="28000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="k-sal">Annual Gross Salary ($)</label>
+            <input type="number" id="k-sal" value="85000" min="10000" step="1000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="k-contrib">Your Contribution (%)</label>
+            <input type="number" id="k-contrib" value="6" min="0" max="100" step="0.5" />
+            <input type="range" id="k-contrib-s" value="6" min="0" max="25" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="k-return">Expected Annual Return (%)</label>
+            <input type="number" id="k-return" value="7.5" min="1" max="15" step="0.25" />
+            <input type="range" id="k-return-s" value="7.5" min="3" max="12" step="0.25" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="k-match-rate">Employer Match Rate (%)</label>
+            <select id="k-match-rate">
+              <option value="1" selected>100% Match (Dollar-for-Dollar)</option>
+              <option value="0.5">50% Match (50&cent; per Dollar)</option>
+              <option value="0">No Employer Match</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="k-match-cap">Up To % of Salary</label>
+            <input type="number" id="k-match-cap" value="4" min="0" max="15" step="0.5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Projected 401(k) Balance at Retirement</h2>
+          <button type="button" class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="result-hero">
+          <div class="label" id="k-hero-label">Estimated Balance at Age 65</div>
+          <div class="big-number" id="k-total">$0</div>
+          <div class="sub" id="k-sub">Includes $0 in free employer match + investment growth</div>
+        </div>
+
+        <div id="k-match-alert" class="alert-box alert-warning" style="display:none;"></div>
+
+        <div class="bar-visual">
+          <div class="stacked-bar" id="k-bar"></div>
+          <div class="legend-list">
+            <span class="legend-item"><i class="swatch" style="background:#0F172A;"></i> Starting + Your Contributions</span>
+            <span class="legend-item"><i class="swatch" style="background:#059669;"></i> Employer Match</span>
+            <span class="legend-item"><i class="swatch" style="background:#3B82F6;"></i> Compound Growth</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="m-label">Your Total Contributions</div>
+            <div class="m-val" id="k-you">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Total Employer Match</div>
+            <div class="m-val" style="color:#059669;" id="k-emp">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Investment Growth</div>
+            <div class="m-val" id="k-growth">$0</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-label">Est. Monthly Draw (4% Rule)</div>
+            <div class="m-val" id="k-draw">$0/mo</div>
+          </div>
+        </div>
+
+        <div class="next-step-card">
+          <div>
+            <strong>See How Pre-Tax 401(k) Contributions Lower Your Taxes</strong>
+            <span>Check your exact net biweekly paycheck after 401(k) deductions.</span>
+          </div>
+          <a href="paycheck-tax-estimator.html" class="btn-primary">Estimate Net Pay &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="editorial">
+      <h2>Never Leave Free 401(k) Employer Match Money on the Table</h2>
+      <p>
+        An employer 401(k) match is an immediate <strong>50% to 100% guaranteed return</strong> on your money before market growth even begins. Contributing at least up to your company's match cap ensures you capture 100% of your total compensation package.
+      </p>
+      <h3>Traditional 401(k) vs. Roth 401(k)</h3>
+      <ul>
+        <li><strong>Traditional 401(k):</strong> Pre-tax deductions lower your current taxable W-2 income; withdrawals in retirement are taxed as ordinary income.</li>
+        <li><strong>Roth 401(k):</strong> After-tax contributions grow <strong>100% tax-free</strong> for qualified retirement withdrawals.</li>
+      </ul>
+      <p style="margin-top:18px;">Read the guide: <a href="guides/401k-contributions.html">How Much Should You Contribute to Your 401(k)?</a></p>
+    </article>
+  </div>
+</section>
+
+
+<section class="section"><div class="container"><div class="editorial">
+<h2>How to use this calculator well</h2>
+<p>Enter your salary, your contribution percentage, and your employer's exact match formula — it is in your benefits summary, and small differences (50% of 6% vs. dollar-for-dollar up to 3%) change the result. Set the return assumption conservatively; 6–7% is a common planning figure for a diversified portfolio, and the point of the exercise is comparing contribution rates, not predicting markets. Our <a href="guides/401k-contributions.html">contribution guide</a> shows what 3%, 6%, 10%, and 15% of a $70,000 salary grow into over 30 years.</p>
+<h2>A worked example</h2>
+<p>On $70,000 with a 50%-of-6% match, 2% raises, and 7% average returns over 30 years: contributing 3% projects to about $391,000; 6% to about $782,000; 10% to about $1,130,000. The jump from 3% to 6% is the biggest because your contribution and the match double together. Vesting schedules and the true-up trap are covered in the <a href="guides/401k-employer-match.html">employer match guide</a>.</p>
+<h2>Methodology and assumptions</h2>
+<p>Contributions and match are added annually with salary growth and compounded at the assumed return. Taxes on withdrawal, fees, and market volatility are not modeled; real returns arrive unevenly. Projections are illustrations for comparing choices, not guarantees.</p>
+<h2>Frequently asked questions</h2>
+<h3>Traditional or Roth 401(k)?</h3>
+<p>Traditional saves tax today and is taxed on withdrawal; Roth is taxed today and qualified withdrawals are tax-free. Expect a lower rate in retirement and traditional tends to win; expect higher and Roth tends to. Many people split.</p>
+<h3>What if I change jobs?</h3>
+<p>Roll the balance into an IRA or the new employer's plan. Cashing out triggers taxes and usually a 10% early-withdrawal penalty, and check your vesting percentage before resigning.</p>
+<h3>How much is enough?</h3>
+<p>A common target is saving about 15% of gross income including the match across a career, more if you start late. Raising your rate 1% a year with each raise is a painless way to get there.</p>
+<p style="font-size:0.85rem; color:#64748B;">Updated December 17, 2026. Educational projections only, not investment advice.</p>
+</div></div></section>
+
+  </main>
+  <div id="pfc-footer"></div>
+  <script src="components.js"></script>
+  <script>
+(function() {
+  bindSliderAndInput('k-contrib', 'k-contrib-s', calc401k);
+  bindSliderAndInput('k-return', 'k-return-s', calc401k);
+  ['k-age', 'k-ret', 'k-bal', 'k-sal', 'k-match-rate', 'k-match-cap'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calc401k);
+  });
+
+  function calc401k() {
+    const age = parseInt(document.getElementById('k-age').value, 10) || 30;
+    const retAge = Math.max(age + 1, parseInt(document.getElementById('k-ret').value, 10) || 65);
+    const years = retAge - age;
+    const startBal = Math.max(0, parseFloat(document.getElementById('k-bal').value) || 0);
+    const salary = Math.max(0, parseFloat(document.getElementById('k-sal').value) || 0);
+    const contribPct = Math.max(0, parseFloat(document.getElementById('k-contrib').value) || 0) / 100;
+    const annReturn = Math.max(0, parseFloat(document.getElementById('k-return').value) || 0) / 100;
+    const matchRate = parseFloat(document.getElementById('k-match-rate').value) || 0;
+    const matchCapPct = Math.max(0, parseFloat(document.getElementById('k-match-cap').value) || 0) / 100;
+
+    const effectiveMatchPct = Math.min(contribPct, matchCapPct) * matchRate;
+    const annualYou = salary * contribPct;
+    const annualEmp = salary * effectiveMatchPct;
+    const monthlyRate = annReturn / 12;
+
+    let balance = startBal, totalYou = startBal, totalEmp = 0;
+    for (let m = 1; m <= years * 12; m++) {
+      balance = balance * (1 + monthlyRate) + (annualYou / 12) + (annualEmp / 12);
+      totalYou += (annualYou / 12);
+      totalEmp += (annualEmp / 12);
+    }
+
+    const growth = Math.max(0, balance - totalYou - totalEmp);
+    document.getElementById('k-hero-label').textContent = `Estimated Balance at Age ${retAge} (${years} Years)`;
+    document.getElementById('k-total').textContent = fmtUSD(balance);
+    document.getElementById('k-sub').textContent = `Employer match contributes ${fmtUSD(annualEmp)}/yr before compounding`;
+    document.getElementById('k-you').textContent = fmtUSD(totalYou);
+    document.getElementById('k-emp').textContent = fmtUSD(totalEmp);
+    document.getElementById('k-growth').textContent = fmtUSD(growth);
+    document.getElementById('k-draw').textContent = `${fmtUSD((balance * 0.04) / 12)}/mo`;
+
+    const safeTot = balance > 0 ? balance : 1;
+    document.getElementById('k-bar').innerHTML = `
+      <div class="bar-seg" style="width:${(totalYou / safeTot) * 100}%; background:#0F172A;"></div>
+      <div class="bar-seg" style="width:${(totalEmp / safeTot) * 100}%; background:#059669;"></div>
+      <div class="bar-seg" style="width:${(growth / safeTot) * 100}%; background:#3B82F6;"></div>
+    `;
+
+    const alertEl = document.getElementById('k-match-alert');
+    if (matchRate > 0 && contribPct < matchCapPct) {
+      const missedPerYear = salary * (matchCapPct - contribPct) * matchRate;
+      alertEl.style.display = 'block';
+      alertEl.innerHTML = `<strong>Unclaimed Employer Match:</strong> Raising your contribution from ${(contribPct*100).toFixed(1)}% to ${(matchCapPct*100).toFixed(1)}% unlocks an extra <strong>${fmtUSD(missedPerYear)}/year</strong> in free employer match money.`;
+    } else {
+      alertEl.style.display = 'none';
+    }
+  }
+  calc401k();
+})();
+</script>
+
+</body>
+</html>
+
