@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>How Our Calculators Work: Formulas, Sources &amp; Limits | PrimeFinanceCalc</title>
+<meta name="description" content="The formulas, official sources, assumptions, and limits behind every PrimeFinanceCalc calculator — mortgage PITI and PMI, credit card payoff, 401(k), auto loan, paycheck, and self-employment tax."/>
+<link rel="canonical" href="https://primefinancecalc.com/methodology.html"/>
+<meta property="og:title" content="How Our Calculators Work | PrimeFinanceCalc"/><meta property="og:type" content="website"/><meta property="og:url" content="https://primefinancecalc.com/methodology.html"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/><link rel="stylesheet" href="styles.css"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W2YPWP84V7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W2YPWP84V7');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7541630033634297" crossorigin="anonymous"></script></head>
+<body><div id="pfc-header"></div><main>
+<div class="page-banner"><div class="container"><div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Methodology</div><h1>How Our Calculators Work</h1><p>Formulas, official sources, and honest limits — so you can check every number yourself.</p></div></div>
+<section class="section"><div class="container"><div class="editorial" style="margin-top:0;">
+<p>PrimeFinanceCalc is built and maintained by <strong>Aziz Fadouchi Malki</strong>, a freelance web developer in Madrid, Spain (see our <a href="about.html">About page</a>). He is not a licensed financial advisor, CPA, or mortgage lender, and nothing here is personalized financial, tax, or legal advice. What the site does offer is transparent arithmetic: standard formulas, stated assumptions, worked examples you can reproduce, and links to the official U.S. sources behind the rules. Last reviewed December 24, 2026.</p>
+
+<h2>The loan formula behind the mortgage, auto, and card calculators</h2>
+<p>Fixed-rate loans use the standard amortization formula: <strong>monthly payment = P × i ÷ (1 − (1 + i)<sup>−n</sup>)</strong>, where P is the amount borrowed, i is the annual rate divided by 12, and n is the number of monthly payments. Each month, interest is charged on the remaining balance and the rest of the payment reduces principal — which is why extra principal payments early in a loan save more interest than the same payments later.</p>
+<p><strong>Worked example.</strong> A $360,000 mortgage at 6.5% for 30 years: i = 0.065 ÷ 12, n = 360, payment = <strong>$2,275 a month</strong> in principal and interest. That is before property tax, homeowners insurance, PMI, and HOA dues — the full PITI payment our <a href="mortgage-calculator.html">mortgage calculator</a> models. The same formula on a $27,000 auto loan at 9% for 60 months gives <strong>$560 a month</strong> and about $6,629 of total interest; try it in the <a href="auto-loan-calculator.html">auto loan calculator</a>.</p>
+
+<h2>PMI thresholds</h2>
+<p>Private mortgage insurance on conventional loans follows the federal Homeowners Protection Act: you may request cancellation at 80% loan-to-value (based on the original value), and servicers must terminate it automatically at 78% if payments are current. Our calculator removes PMI at 80% LTV. FHA mortgage insurance follows different rules and is not modeled. Official guidance: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/" rel="noopener">Consumer Financial Protection Bureau — What is PMI?</a> and <a href="https://www.consumerfinance.gov/ask-cfpb/how-do-i-cancel-my-private-mortgage-insurance-pmi-en-202/" rel="noopener">CFPB — How do I cancel PMI?</a> See also our <a href="guides/pmi.html">PMI guide</a>.</p>
+
+<h2>Credit card minimum payments</h2>
+<p>Issuers typically set the minimum at interest plus 1%–3% of the balance, or a flat floor such as $25. Because the minimum shrinks as the balance falls, paying only the minimum stretches repayment over many years. Our <a href="credit-card-payoff.html">credit card calculator</a> simulates month by month: interest accrues on the balance, your payment is applied, and the process repeats until the balance reaches zero. It assumes no new charges and a constant APR — real statements vary with daily-balance methods and penalty APRs. Background: <a href="https://www.consumerfinance.gov/consumer-tools/credit-cards/" rel="noopener">CFPB credit card tools</a>.</p>
+
+<h2>401(k) growth and employer match</h2>
+<p>The <a href="401k-calculator.html">401(k) calculator</a> compounds contributions monthly at the return you choose and adds the employer match from the formula you enter (for example, 50% of the first 6% of pay). Returns are an assumption, not a promise: markets do not grow in a straight line, and fees, vesting schedules, and loan provisions are plan-specific. Contribution limits are set annually by the IRS: <a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits" rel="noopener">IRS 401(k) contribution limits</a>.</p>
+
+<h2>Paycheck and self-employment tax</h2>
+<p>Federal income tax uses progressive brackets and the standard deduction for your filing status. FICA is 6.2% for Social Security up to the annual wage base plus 1.45% for Medicare. Self-employment tax is 15.3% on 92.35% of net profit, with half deductible for income-tax purposes, plus a possible 0.9% Additional Medicare Tax above filing-status thresholds. Our <a href="paycheck-tax-estimator.html">paycheck estimator</a> and <a href="self-employment-tax-calculator.html">self-employment tax calculator</a> are planning estimates: state and local taxes, credits, pre-tax benefits, and itemized deductions can move the real figure. Official sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener">IRS self-employment tax</a>, <a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" rel="noopener">IRS federal brackets</a>, and <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">Social Security wage base</a>.</p>
+
+<h2>What we do not model</h2>
+<ul>
+<li>Credit-score-based rate pricing, lender fees beyond what you enter, and escrow shortages or surpluses.</li>
+<li>Investment volatility, sequence-of-returns risk, or taxes on retirement withdrawals.</li>
+<li>State and local tax rules in full detail, tax credits, and individual deductions.</li>
+<li>Insurance pricing, home-price changes, or car depreciation beyond the examples in our guides.</li>
+</ul>
+<p>When a rule or threshold changes — tax brackets, the Social Security wage base, 401(k) limits — we update the affected calculator and guide and change the review date on the page. Found an error? Email <a href="mailto:primefinancecalc@gmail.com">primefinancecalc@gmail.com</a> with the page and figure; verified corrections are applied.</p>
+<p style="font-size:0.85rem;color:#64748B;">Educational estimates only. See our <a href="disclaimer.html">disclaimer</a> and <a href="guides/">guides</a>.</p>
+</div></div></section></main><div id="pfc-footer"></div><script src="components.js"></script></body></html>

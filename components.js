@@ -6,7 +6,8 @@ const PFC_NAV_ITEMS = [
   { href: '401k-calculator.html', label: '401(k) Match' },
   { href: 'auto-loan-calculator.html', label: 'Auto Loan' },
   { href: 'paycheck-tax-estimator.html', label: 'Paycheck & 1099' },
-  { href: 'guides/index.html', label: 'Guides' }
+  { href: 'guides/index.html', label: 'Guides' },
+  { href: 'methodology.html', label: 'Methodology' }
 ];
 
 function fmtUSD(num, decimals = 0) {
@@ -116,6 +117,7 @@ function renderSharedLayout() {
               <ul class="footer-links">
                 <li><a href="${BASE}guides/index.html">Guides</a></li>
                 <li><a href="${BASE}about.html">About</a></li>
+                <li><a href="${BASE}methodology.html">How Our Calculators Work</a></li>
                 <li><a href="${BASE}contact.html">Contact</a></li>
                 <li><a href="${BASE}privacy-policy.html">Privacy Policy (CCPA/GDPR)</a></li>
                 <li><a href="${BASE}terms-of-use.html">Terms of Use</a></li>
