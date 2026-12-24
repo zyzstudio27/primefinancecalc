@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -41,6 +41,70 @@
       <span><i class="trust-dot"></i> Real-Time Interactive Sliders</span>
       <span><i class="trust-dot"></i> PITI, PMI, W-2 &amp; 1099 Tax Logic</span>
       <span><i class="trust-dot"></i> 100% Free &bull; Printable Reports</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="section quick-calc" aria-label="Quick mortgage payment calculator">
+  <div class="container">
+    <div class="panel">
+      <div class="quick-head">
+        <h2>What would your house payment actually be?</h2>
+        <p>Try it right here — no sign-up, nothing leaves your browser.</p>
+      </div>
+      <div class="scenario-row" role="group" aria-label="Example homes">
+        <button type="button" class="scenario-chip" data-price="325000" data-down="10" data-rate="6.65">Starter home · $325k</button>
+        <button type="button" class="scenario-chip active" data-price="425000" data-down="10" data-rate="6.65">Typical home · $425k</button>
+        <button type="button" class="scenario-chip" data-price="650000" data-down="20" data-rate="6.65">20% down · $650k</button>
+      </div>
+      <div class="quick-grid">
+        <div>
+          <div class="form-group">
+            <label for="q-price">Home price ($)</label>
+            <input type="number" id="q-price" value="425000" min="50000" step="5000" inputmode="numeric" />
+            <input type="range" id="q-price-s" value="425000" min="100000" max="1000000" step="5000" aria-label="Home price slider" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="q-down">Down payment (%)</label>
+              <input type="number" id="q-down" value="10" min="0" max="90" step="1" inputmode="decimal" />
+            </div>
+            <div class="form-group">
+              <label for="q-rate">Interest rate (%)</label>
+              <input type="number" id="q-rate" value="6.65" min="0" max="15" step="0.05" inputmode="decimal" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="q-extra">Extra principal each month ($)</label>
+            <input type="number" id="q-extra" value="200" min="0" step="25" inputmode="numeric" />
+            <input type="range" id="q-extra-s" value="200" min="0" max="1000" step="25" aria-label="Extra principal slider" />
+            <p class="hint">See what paying a little extra does to the payoff date.</p>
+          </div>
+        </div>
+        <div>
+          <div class="result-hero" aria-live="polite">
+            <div class="label">Estimated monthly payment</div>
+            <div class="big-number" id="q-total">$0</div>
+            <div class="sub" id="q-summary">Principal &amp; interest, plus a rough tax, insurance and PMI estimate.</div>
+          </div>
+          <div class="bar-visual" aria-hidden="true">
+            <div class="stacked-bar" id="q-bar"></div>
+            <div class="legend-list">
+              <span class="legend-item"><i class="swatch" style="background:#0F172A;"></i> Principal &amp; interest</span>
+              <span class="legend-item"><i class="swatch" style="background:#059669;"></i> Tax &amp; insurance</span>
+              <span class="legend-item"><i class="swatch" style="background:#D97706;"></i> PMI</span>
+            </div>
+          </div>
+          <div class="alert-box alert-success" id="q-extra-note"></div>
+          <a class="btn-primary" href="mortgage-calculator.html">Open the full mortgage calculator &rarr;</a>
+        </div>
+      </div>
+      <div class="quick-next">
+        <a href="credit-card-payoff.html"><strong>Carrying card debt too?</strong><span>See what the minimum payment really costs.</span></a>
+        <a href="401k-calculator.html"><strong>Getting your full 401(k) match?</strong><span>Check you are not leaving pay on the table.</span></a>
+        <a href="paycheck-tax-estimator.html"><strong>What lands in your paycheck?</strong><span>Estimate take-home pay for W-2 or 1099 work.</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -207,6 +271,49 @@
   <div id="pfc-footer"></div>
   <script src="components.js"></script>
   
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})};
+  function calc(){
+    var price=Math.max(0,parseFloat($('q-price').value)||0);
+    var downPct=Math.min(90,Math.max(0,parseFloat($('q-down').value)||0));
+    var rate=Math.max(0,parseFloat($('q-rate').value)||0)/100/12;
+    var extra=Math.max(0,parseFloat($('q-extra').value)||0);
+    var loan=price*(1-downPct/100), n=360;
+    var pi=loan>0?(rate===0?loan/n:loan*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1)):0;
+    var taxIns=price*0.016/12; /* rough combined estimate; full calculator takes exact figures */
+    var pmi=downPct<20?loan*0.0075/12:0;
+    var total=pi+taxIns+pmi;
+    $('q-total').textContent=fmt(total)+'/mo';
+    $('q-summary').textContent='On a '+fmt(loan)+' loan. Tax, insurance'+(pmi?' and PMI':'')+' are rough estimates — the full calculator uses your exact numbers.';
+    var t=total||1;
+    $('q-bar').innerHTML='<div class="bar-seg" style="width:'+(pi/t*100)+'%;background:#0F172A"></div><div class="bar-seg" style="width:'+(taxIns/t*100)+'%;background:#059669"></div><div class="bar-seg" style="width:'+(pmi/t*100)+'%;background:#D97706"></div>';
+    var bal=loan,months=0,intExtra=0;
+    while(bal>0.01&&months<600){var i=bal*rate;intExtra+=i;bal-=Math.min(bal,pi-i+extra);months++;}
+    var bal2=loan,intStd=0,m2=0;
+    while(bal2>0.01&&m2<600){var j=bal2*rate;intStd+=j;bal2-=Math.min(bal2,pi-j);m2++;}
+    $('q-extra-note').innerHTML=extra>0&&loan>0
+      ? 'Paying <strong>'+fmt(extra)+' extra a month</strong> clears the loan about <strong>'+((m2-months)/12).toFixed(1)+' years sooner</strong> and saves roughly <strong>'+fmt(Math.max(0,intStd-intExtra))+'</strong> in interest.'
+      : 'Add an extra monthly amount to see how much sooner the loan could be gone.';
+  }
+  [['q-price','q-price-s'],['q-extra','q-extra-s']].forEach(function(pair){
+    $(pair[0]).addEventListener('input',function(){$(pair[1]).value=$(pair[0]).value;calc();});
+    $(pair[1]).addEventListener('input',function(){$(pair[0]).value=$(pair[1]).value;calc();});
+  });
+  ['q-down','q-rate'].forEach(function(id){$(id).addEventListener('input',calc);});
+  document.querySelectorAll('.scenario-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      document.querySelectorAll('.scenario-chip').forEach(function(c){c.classList.remove('active')});
+      chip.classList.add('active');
+      $('q-price').value=chip.dataset.price;$('q-price-s').value=chip.dataset.price;
+      $('q-down').value=chip.dataset.down;$('q-rate').value=chip.dataset.rate;calc();
+    });
+  });
+  calc();
+})();
+</script>
 </body>
 </html>
 
