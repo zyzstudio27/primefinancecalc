@@ -1,0 +1,17 @@
+# PrimeFinanceCalc
+
+> Free U.S. personal finance calculators and plain-English guides. Results are estimates for education, not financial advice.
+
+## Calculators
+- [Mortgage calculator](https://primefinancecalc.com/mortgage-calculator.html)
+- [Credit card payoff calculator](https://primefinancecalc.com/credit-card-payoff.html)
+- [Paycheck tax estimator](https://primefinancecalc.com/paycheck-tax-estimator.html)
+- [401(k) calculator](https://primefinancecalc.com/401k-calculator.html)
+- [Auto loan calculator](https://primefinancecalc.com/auto-loan-calculator.html)
+- [Self-employment tax calculator](https://primefinancecalc.com/self-employment-tax-calculator.html)
+
+## Guides and trust pages
+- [All guides](https://primefinancecalc.com/guides/)
+- [Methodology, formulas and sources](https://primefinancecalc.com/methodology.html)
+- [About PrimeFinanceCalc](https://primefinancecalc.com/about.html)
+- [Contact](https://primefinancecalc.com/contact.html)
